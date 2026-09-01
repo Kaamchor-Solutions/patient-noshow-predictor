@@ -62,18 +62,18 @@ Top drivers (permutation importance): `sms_reminders`, `prior_noshow_rate`, `age
 
 ```mermaid
 flowchart LR
-    A["🧪 Synthetic clinic\n1,200 patients · 90 days"] --> B["🔧 Booking-time features\nlead · reminders · history"]
-    B --> C{"⚖️ Train & compare\n(time-based split)"}
+    A["🧪 Synthetic clinic<br/>1,200 patients · 90 days"] --> B["🔧 Booking-time features<br/>lead · reminders · history"]
+    B --> C{"⚖️ Train & compare<br/>(time-based split)"}
     C --> D["Logistic Regression"]
     C --> E["Hist Gradient Boosting"]
-    D & E --> F["🥇 Best model\n+ F1 threshold"]
-    F --> G[("📦 artifacts/\nmodel.joblib · metrics.json")]
-    F -.-> H["🪞 Fairness report\ninsurance × age band"]
-    G --> I["🚀 FastAPI\n/predict · /health · /metadata"]
+    D & E --> F["🥇 Best model<br/>+ F1 threshold"]
+    F --> G[("📦 artifacts/<br/>model.joblib · metrics.json")]
+    F -.-> H["🪞 Fairness report<br/>insurance × age band"]
+    G --> I["🚀 FastAPI<br/>/predict · /health · /metadata"]
     I --> J{"🎯 Risk tier"}
     J -->|"low"| K["Standard SMS"]
-    J -->|"medium"| K["Confirmation call\n48h before"]
-    J -->|"high"| L["Telehealth offer /\noverbook the slot"]
+    J -->|"medium"| L["Confirmation call<br/>48h before"]
+    J -->|"high"| M["Telehealth offer /<br/>overbook the slot"]
 ```
 
 The split is **temporal by booking date**: the model never trains on bookings made after the ones it is evaluated on — the discipline most no-show notebooks skip.
